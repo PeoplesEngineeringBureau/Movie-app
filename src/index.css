@@ -1,0 +1,100 @@
+:root {
+    color-scheme: dark;
+    --bg: #0b0d12;
+    --surface: #151820;
+    --surface-2: #1e222d;
+    --border: #2a2f3c;
+    --text: #e8eaf0;
+    --muted: #8d93a3;
+    --accent: #8fa8ff;
+    --accent-2: #b98cff;
+    --radius: 14px;
+
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    background:
+        radial-gradient(60rem 40rem at 15% -10%, rgba(143, 168, 255, 0.12), transparent 60%),
+        radial-gradient(50rem 35rem at 90% 0%, rgba(185, 140, 255, 0.10), transparent 60%),
+        var(--bg);
+    background-attachment: fixed;
+}
+
+#root {
+    min-height: 100vh;
+    padding: 4rem 1.5rem 6rem;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+h1, h2, h3 {
+    margin: 0;
+    color: var(--text);
+    letter-spacing: -0.02em;
+}
+
+p {
+    margin: 0;
+    color: var(--muted);
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--bg);
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--surface-2);
+    border-radius: 999px;
+    border: 2px solid var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--border);
+}

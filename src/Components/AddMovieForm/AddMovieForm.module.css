@@ -1,0 +1,164 @@
+.form,
+.form * {
+    box-sizing: border-box;
+}
+
+.form {
+    text-align: left;
+}
+
+/* Header */
+.header {
+    margin-bottom: 1.25rem;
+}
+
+.header h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #ffffff, #b9c8ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.header p {
+    margin-top: 0.2rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+/* Layout */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* Floating-label input */
+.field {
+    position: relative;
+    flex: 1 1 14rem;
+}
+
+.year {
+    flex: 0 0 7rem;
+}
+
+.field input {
+    width: 100%;
+    padding: 1.25rem 1rem 0.5rem;
+    font: inherit;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.field input:hover {
+    border-color: #3b4152;
+}
+
+.field input:focus {
+    border-color: var(--accent);
+    background: #252a37;
+    box-shadow: 0 0 0 4px rgba(124, 156, 255, 0.15);
+}
+
+.field span {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.95rem;
+    color: var(--muted);
+    pointer-events: none;
+    transition: top 0.2s, font-size 0.2s, color 0.2s;
+}
+
+/* Label floats up when focused or filled */
+.field input:focus + span,
+.field input:not(:placeholder-shown) + span {
+    top: 0.85rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+/* Button */
+.add {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0 1.6rem;
+    min-height: 3.2rem;
+    border: none;
+    border-radius: 14px;
+    font-weight: 700;
+    color: #0f1115;
+    background: linear-gradient(135deg, #8fa8ff, #b98cff);
+    box-shadow: 0 8px 25px rgba(124, 156, 255, 0.35);
+    transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+}
+
+.add:hover {
+    background: linear-gradient(135deg, #8fa8ff, #b98cff);
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(124, 156, 255, 0.5);
+}
+
+.add:active {
+    transform: translateY(0) scale(0.97);
+}
+
+.plus {
+    font-size: 1.2rem;
+    line-height: 1;
+    transition: transform 0.25s;
+}
+
+.add:hover .plus {
+    transform: rotate(90deg);
+}
+
+/* Error message */
+.error {
+    min-height: 1.4rem;
+    margin: 0.6rem 0 0;
+    padding-left: 0.25rem;
+    font-size: 0.85rem;
+    color: #ff8080;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Shake on invalid submit */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+}
+
+.shake {
+    animation: shake 0.35s ease;
+}
+
+/* Phones: stack everything */
+@media (max-width: 30rem) {
+    .year,
+    .add {
+        flex: 1 1 100%;
+        justify-content: center;
+    }
+}
